@@ -4,18 +4,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#ffffff">
-<title>کافی‌نت البرز | راه‌های ارتباطی</title>
+<meta name="theme-color" content="#f5f8f6">
+
+<title>کافی‌نت البرز | ارتباط با ما</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
-
 :root {
-    --primary: #176B53;
-    --text: #202923;
-    --muted: #89938e;
-    --border: #edf0ed;
-    --bg: #ffffff;
+    --green: #176b53;
+    --green-dark: #104c3c;
+    --green-light: #e8f3ed;
+    --text: #202c27;
+    --muted: #829089;
+    --border: #e9efeb;
+    --white: #ffffff;
 }
 
 * {
@@ -24,156 +29,187 @@
 
 body {
     margin: 0;
-    background: #f7f9f7;
+    min-height: 100vh;
+    padding: 35px 16px;
+    background:
+        radial-gradient(circle at 10% 10%, #e5f1e9 0, transparent 30%),
+        radial-gradient(circle at 90% 80%, #eaf2ed 0, transparent 30%),
+        #f6f9f7;
     color: var(--text);
     font-family: 'Vazirmatn', Tahoma, sans-serif;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    padding: 45px 18px;
-}
-
-.logo-img {
-    width: 110px;
-    height: 110px;
-    object-fit: contain;
-    display: block;
-    margin: 0 auto 15px;
 }
 
 .container {
     width: 100%;
-    max-width: 440px;
+    max-width: 470px;
+    margin: 0 auto;
 }
 
 /* Header */
 
 .header {
     text-align: center;
-    padding: 28px 10px 32px;
+    padding: 15px 10px 28px;
+    animation: fadeUp .7s ease both;
+}
+
+.brand-logo {
+    width: 105px;
+    height: 105px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 13px;
+    filter: drop-shadow(0 7px 12px rgba(20, 70, 50, .10));
 }
 
 .header h1 {
-    font-size: 27px;
+    font-size: 25px;
     font-weight: 800;
-    margin: 0 0 10px;
-    letter-spacing: -1px;
+    margin: 0 0 8px;
+    color: var(--green-dark);
 }
 
 .header p {
-    font-size: 13px;
-    color: var(--muted);
-    line-height: 2.2;
     margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 2.2;
 }
 
-/* Section */
+/* Section title */
 
 .section-title {
+    text-align: center;
     font-size: 13px;
-    font-weight: 600;
-    margin-bottom: 14px;
-    color: #647169;
+    font-weight: 700;
+    color: #64746b;
+    margin: 5px 0 17px;
 }
 
-.social-list {
-    display: flex;
-    flex-direction: column;
-    gap: 11px;
+/* Messenger grid */
+
+.social-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
 }
 
 .social-card {
+    position: relative;
+    min-height: 160px;
+    padding: 19px 10px 15px;
+    border-radius: 20px;
+    border: 1px solid rgba(224, 234, 228, .9);
+    background: rgba(255,255,255,.92);
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 14px;
-    background: white;
-    padding: 15px 16px;
-    border: 1px solid var(--border);
-    border-radius: 15px;
+    justify-content: center;
+    text-align: center;
     text-decoration: none;
     color: var(--text);
-    transition: .2s ease;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(35, 75, 53, .035);
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease,
+        border-color .25s ease;
+    animation: fadeUp .65s ease both;
+}
+
+.social-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--accent);
+    opacity: .8;
+    transform: scaleX(.25);
+    transform-origin: center;
+    transition: transform .3s ease;
 }
 
 .social-card:hover {
-    border-color: #c9ded1;
-    transform: translateY(-2px);
-    box-shadow: 0 5px 18px rgba(30,70,45,.06);
+    transform: translateY(-5px);
+    border-color: var(--accent);
+    box-shadow: 0 12px 27px rgba(35, 75, 53, .10);
 }
 
-.social-card-disabled {
-    cursor: default;
-    opacity: .85;
+.social-card:hover::before {
+    transform: scaleX(1);
 }
 
-.social-icon {
-    width: 47px;
-    height: 47px;
-    border-radius: 14px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
+.social-card:active {
+    transform: scale(.97);
 }
 
-.social-icon svg {
-    width: 29px;
-    height: 29px;
-}
-
-.social-info {
-    flex: 1;
-    text-align: right;
-}
-
-.social-info strong {
+.social-card img {
+    width: 76px;
+    height: 76px;
+    object-fit: contain;
     display: block;
+    margin-bottom: 12px;
+    transition: transform .3s ease;
+}
+
+.social-card:hover img {
+    transform: scale(1.09);
+}
+
+.social-card strong {
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 700;
+    color: #293a32;
 }
 
-.social-info span {
-    display: block;
-    font-size: 11px;
+.social-card span {
+    font-size: 10px;
     color: var(--muted);
-    margin-top: 4px;
+    margin-top: 5px;
 }
 
-.arrow {
-    color: #aab4ae;
-    font-size: 20px;
-}
+/* Stagger animation */
 
-/* Contact */
+.social-card:nth-child(1) { animation-delay: .08s; }
+.social-card:nth-child(2) { animation-delay: .16s; }
+.social-card:nth-child(3) { animation-delay: .24s; }
+.social-card:nth-child(4) { animation-delay: .32s; }
+.social-card:nth-child(5) { animation-delay: .40s; }
+
+/* Contact section */
 
 .contact-section {
-    margin-top: 32px;
+    margin-top: 30px;
+    animation: fadeUp .7s .3s ease both;
 }
 
 .contact-card {
-    background: white;
+    background: rgba(255,255,255,.94);
     border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 5px 17px;
+    border-radius: 19px;
+    padding: 4px 17px;
+    box-shadow: 0 5px 18px rgba(35, 75, 53, .035);
 }
 
 .contact-item {
     display: flex;
     align-items: flex-start;
     gap: 13px;
-    padding: 17px 0;
+    padding: 16px 0;
 }
 
 .contact-item + .contact-item {
-    border-top: 1px solid #f0f2f0;
+    border-top: 1px solid #eef2ef;
 }
 
 .contact-icon {
-    width: 39px;
-    height: 39px;
-    border-radius: 12px;
-    background: #f0f5f1;
-    color: var(--primary);
+    width: 40px;
+    height: 40px;
+    border-radius: 13px;
+    background: var(--green-light);
+    color: var(--green);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -200,8 +236,8 @@ body {
 .contact-info strong {
     display: block;
     font-size: 13px;
-    font-weight: 600;
     line-height: 2;
+    font-weight: 600;
 }
 
 .contact-info a {
@@ -213,7 +249,8 @@ body {
     display: inline-block;
     margin-top: 7px;
     font-size: 11px;
-    color: var(--primary);
+    color: var(--green);
+    font-weight: 600;
     text-decoration: none;
 }
 
@@ -221,25 +258,55 @@ body {
 
 .footer {
     text-align: center;
-    margin-top: 28px;
-    padding-bottom: 15px;
-    color: #a1aaa4;
+    margin-top: 25px;
+    padding-bottom: 12px;
+    color: #98a49d;
     font-size: 11px;
-    line-height: 2;
+    line-height: 2.2;
+    animation: fadeUp .8s .4s ease both;
 }
 
-.empty {
-    background: white;
-    padding: 22px;
-    border-radius: 14px;
-    text-align: center;
-    font-size: 12px;
-    color: var(--muted);
+.footer strong {
+    color: var(--green);
 }
 
-@media(max-width: 380px) {
-    body { padding: 20px 13px; }
-    .header h1 { font-size: 24px; }
+/* Animation */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(13px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 360px) {
+    body {
+        padding: 22px 12px;
+    }
+
+    .social-grid {
+        gap: 10px;
+    }
+
+    .social-card {
+        min-height: 145px;
+    }
+
+    .social-card img {
+        width: 67px;
+        height: 67px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
 }
 </style>
 </head>
@@ -248,17 +315,21 @@ body {
 
 <main class="container">
 
-    <!-- معرفی مجموعه -->
+    <!-- لوگو و معرفی -->
     <header class="header">
 
-        <img src="logo.png" alt="لوگوی کافی‌نت البرز" class="logo-img">
+        <img
+            src="logo.png"
+            alt="لوگوی کافی‌نت البرز"
+            class="brand-logo"
+        >
 
         <h1>کافی‌نت البرز</h1>
 
         <p>
             برای ارسال فایل، عکس و مدارک،
             <br>
-            پیام‌رسان موردنظر خود را انتخاب کنید.
+            از طریق پیام‌رسان موردنظر با ما در ارتباط باشید.
         </p>
 
     </header>
@@ -267,10 +338,77 @@ body {
     <section>
 
         <div class="section-title">
-            راه‌های ارتباطی در پیام‌رسان‌ها
+            راه‌های ارتباطی با ما
         </div>
 
-        <div class="social-list" id="socialList"></div>
+        <div class="social-grid">
+
+            <!-- تلگرام -->
+            <a
+                class="social-card"
+                href="https://t.me/cafenet852"
+                target="_blank"
+                rel="noopener noreferrer"
+                style="--accent:#229ED9"
+            >
+                <img src="telegram.png" alt="تلگرام">
+                <strong>تلگرام</strong>
+                <span>ارسال پیام و فایل</span>
+            </a>
+
+            <!-- بله -->
+            <a
+                class="social-card"
+                href="https://ble.ir/cafenet852"
+                target="_blank"
+                rel="noopener noreferrer"
+                style="--accent:#2685DB"
+            >
+                <img src="bale.png" alt="بله">
+                <strong>بله</strong>
+                <span>ارسال پیام و فایل</span>
+            </a>
+
+            <!-- ایتا -->
+            <a
+                class="social-card"
+                href="https://eitaa.com/cafenet852"
+                target="_blank"
+                rel="noopener noreferrer"
+                style="--accent:#E5A32A"
+            >
+                <img src="eitaa.png" alt="ایتا">
+                <strong>ایتا</strong>
+                <span>ارسال پیام و فایل</span>
+            </a>
+
+            <!-- روبیکا -->
+            <a
+                class="social-card"
+                href="https://rubika.ir/cafenet852"
+                target="_blank"
+                rel="noopener noreferrer"
+                style="--accent:#16A36A"
+            >
+                <img src="rubika.png" alt="روبیکا">
+                <strong>روبیکا</strong>
+                <span>ارسال پیام و فایل</span>
+            </a>
+
+            <!-- واتساپ -->
+            <a
+                class="social-card"
+                href="https://wa.me/989102172528"
+                target="_blank"
+                rel="noopener noreferrer"
+                style="--accent:#25D366"
+            >
+                <img src="whatsapp.png" alt="واتساپ">
+                <strong>واتساپ</strong>
+                <span>شروع گفت‌وگوی مستقیم</span>
+            </a>
+
+        </div>
 
     </section>
 
@@ -336,9 +474,12 @@ body {
                         نبش کوچه اشرفی، پلاک ۸۵۲
                     </strong>
 
-                    <a class="map-link"
-                    href="https://www.google.com/maps/search/?api=1&query=خیابان+شریعتی+بالاتر+از+چهارراه+قصر+نبش+کوچه+اشرفی+پلاک+852+تهران"
-                    target="_blank" rel="noopener noreferrer">
+                    <a
+                        class="map-link"
+                        href="https://www.google.com/maps/search/?api=1&query=خیابان+شریعتی+بالاتر+از+چهارراه+قصر+نبش+کوچه+اشرفی+پلاک+852+تهران"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
                         مشاهده موقعیت روی نقشه ←
                     </a>
                 </div>
@@ -350,161 +491,12 @@ body {
     </section>
 
     <footer class="footer">
-        کافی‌نت البرز
+        <strong>کافی‌نت البرز</strong>
         <br>
         همراه شما در انجام خدمات اینترنتی و اداری
     </footer>
 
 </main>
-
-<script>
-
-// =====================================
-// تنظیمات اصلی پیام‌رسان‌ها
-// =====================================
-// enabled: true  = فعال
-// enabled: false = غیرفعال
-// username = نام کاربری بدون @
-
-const socialNetworks = [
-
-    {
-        name: "تلگرام",
-        username: "cafenet852",
-        enabled: true,
-        url: "https://t.me/cafenet852",
-        color: "#229ED9",
-        background: "#E8F6FD",
-        icon: `
-        <svg viewBox="0 0 48 48" fill="none">
-          <circle cx="24" cy="24" r="22" fill="#229ED9"/>
-          <path d="M37 13L32 36C31.7 37.5 30.8 37.8 29.5 37
-          L22 31.5L18.3 35.1C17.9 35.5 17.5 35.8 16.7 35.8
-          L17.2 28.1L31.2 15.5C31.8 15 31.1 14.8 30.4 15.2
-          L13.1 26.1L5.7 23.8C4.1 23.3 4.1 22.2 6 21.5
-          L34.9 10.4C36.3 9.9 37.5 10.8 37 13Z"
-          fill="white"/>
-        </svg>`
-    },
-
-    {
-        name: "بله",
-        username: "cafenet852",
-        enabled: true,
-        url: "https://ble.ir/cafenet852",
-        color: "#2685DB",
-        background: "#EAF3FC",
-        icon: `
-        <svg viewBox="0 0 48 48">
-          <rect x="3" y="3" width="42" height="42" rx="14"
-          fill="#2685DB"/>
-          <path d="M15 13H26C33 13 36 17 36 23
-          C36 29 32 33 25 33H21V39H15V13ZM21 19V27
-          H25C28 27 30 26 30 23C30 20 28 19 25 19H21Z"
-          fill="white"/>
-        </svg>`
-    },
-
-    {
-        name: "ایتا",
-        username: "cafenet852",
-        enabled: true,
-        url: "https://eitaa.com/cafenet852",
-        color: "#E5A32A",
-        background: "#FCF5E7",
-        icon: `
-        <svg viewBox="0 0 48 48">
-          <rect x="3" y="3" width="42" height="42" rx="14"
-          fill="#E5A32A"/>
-          <path d="M33 15C28 10 18 12 14 18
-          C10 25 15 34 23 35C28 36 33 33 35 29
-          L29 26C26 32 18 30 18 24
-          C18 17 28 16 30 22
-          C31 26 27 28 25 25
-          L25 20H20V27C20 32 27 34 31 30
-          C37 26 37 19 33 15Z"
-          fill="white"/>
-        </svg>`
-    },
-
-    {
-        name: "روبیکا",
-        username: "cafenet852",
-        enabled: true,
-        url: "https://rubika.ir/cafenet852",
-        color: "#16A36A",
-        background: "#E8F6EF",
-        icon: `
-        <svg viewBox="0 0 48 48">
-          <rect x="3" y="3" width="42" height="42" rx="14"
-          fill="#16A36A"/>
-          <path d="M14 13H26C33 13 36 17 36 22
-          C36 26 33 29 29 30L36 37H28L20 28V37H14V13ZM20 19V24
-          H26C29 24 30 23 30 21.5C30 20 28 19 26 19H20Z"
-          fill="white"/>
-        </svg>`
-    }
-
-];
-
-// =====================================
-// ساخت خودکار کارت پیام‌رسان‌ها
-// =====================================
-
-const socialList = document.getElementById("socialList");
-
-socialNetworks.forEach(item => {
-    if (!item.enabled) return;
-
-    const username = (item.username || "").replace(/^@/, "").trim();
-    const hasUsername = username !== "" && !username.startsWith("YOUR_");
-
-    // اگر نام کاربری ثبت شده باشد، کارت لینک‌دار می‌شود؛
-    // در غیر این صورت آیکون نمایش داده می‌شود اما لینک غیرفعال است.
-    const card = document.createElement(hasUsername ? "a" : "div");
-    card.className = "social-card";
-
-    if (hasUsername) {
-        card.href = item.url + encodeURIComponent(username);
-        card.target = "_blank";
-        card.rel = "noopener noreferrer";
-    } else {
-        card.classList.add("social-card-disabled");
-        card.setAttribute("aria-disabled", "true");
-    }
-
-    const icon = document.createElement("div");
-    icon.className = "social-icon";
-    icon.style.background = item.background;
-    icon.innerHTML = item.icon;
-
-    const info = document.createElement("div");
-    info.className = "social-info";
-
-    const name = document.createElement("strong");
-    name.textContent = item.name;
-
-    const description = document.createElement("span");
-    description.textContent = hasUsername
-        ? "ارسال فایل و پیام"
-        : "نام کاربری هنوز ثبت نشده";
-
-    info.append(name, description);
-
-    const arrow = document.createElement("div");
-    arrow.className = "arrow";
-    arrow.textContent = hasUsername ? "‹" : "";
-
-    card.append(icon, info, arrow);
-    socialList.appendChild(card);
-});
-
-if (!socialList.children.length) {
-    socialList.innerHTML =
-        '<div class="empty">در حال حاضر پیام‌رسان فعالی وجود ندارد.</div>';
-}
-
-</script>
 
 </body>
 </html>
